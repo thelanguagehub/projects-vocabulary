@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Working on a Project — Words and phrases in action</title>
+<meta name="claude:search" content="An interactive English vocabulary lesson about projects at work, school and in the community. Learners match words to meanings, choose verbs and phrases in context, complete practice exercises and discuss projects with a partner, then learn a second block of expressions about time, teamwork and progress. Warm paper-and-navy design, similar to a printable worksheet.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+:root{--ink:#2b2d42;--muted:#6b6a7c;--paper:#f7f2ea;--line:#e3d9c9;--accent:#d9a35a;--good:#1f7a5a;--bad:#b3362f;--card:#fffdf9;--soft:#f0e8db;--sel:#f8e9cf;--on:#fffdf9;--hdr:#2f3350;--hdrt:#f7f2ea;--hf:Lora,Georgia,serif;--bf:"Source Sans 3",system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root{--ink:#efe9df;--muted:#b3aabb;--paper:#1b1a22;--line:#36323f;--good:#6fd4a0;--bad:#f09088;--card:#25232d;--soft:#2d2a37;--sel:#3d3324;--on:#1b1a22;--hdr:#2c2a40;--hdrt:#efe9df}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--bf)}
+main{max-width:1180px;margin:auto;padding:28px 24px 40px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;align-items:start}
+header{grid-column:1/-1;background:var(--hdr);color:var(--hdrt);border-radius:10px;padding:36px 40px;border-bottom:5px solid var(--accent)}
+.eyebrow{display:inline-block;background:var(--accent);color:#2b1f3a;border-radius:4px;padding:3px 12px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+h1{font:600 clamp(34px,5vw,52px)/1.1 var(--hf);letter-spacing:-.01em;margin:16px 0 10px}h1 em{font-weight:400;color:var(--accent)}p{margin:10px 0}.intro{opacity:.85;max-width:660px;margin:0}
+nav{display:flex;flex-direction:column;gap:8px;position:sticky;top:calc(16px + env(safe-area-inset-top,0px))}
+nav button{text-align:left;border-radius:8px;padding:12px 16px;font-weight:600}button.active{background:var(--accent);border-color:var(--accent);color:#2b2d42}
+button,select,textarea,input{font:inherit}button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:10px 20px;cursor:pointer}button:hover{border-color:var(--ink)}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.primary{background:var(--ink);color:var(--on);border-color:var(--ink)}
+.panel{grid-column:2;grid-row:2}.panel[hidden]{display:none}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+h2{font:600 28px/1.25 var(--hf);margin:8px 0}h3{margin:28px 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}.badge{background:var(--soft);border:1.5px solid var(--ink);padding:3px 12px;border-radius:6px;white-space:nowrap;font-size:14px;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1.3fr;gap:24px;margin:22px 0}.stack{display:grid;gap:9px}.card{text-align:left;width:100%;display:flex;gap:12px;align-items:center;min-height:62px;border-radius:8px}.card small{font-size:13px;color:var(--muted);display:block}.num{font-size:13px;border:1.5px solid var(--line);border-radius:50%;width:28px;height:28px;display:grid;place-items:center;flex-shrink:0}
+.selected{background:var(--sel);border-color:var(--accent)}.matched{background:var(--soft)}.card.correct,.exercise.correct{border:2px solid var(--good);background:color-mix(in srgb,var(--good) 12%,var(--card))}.card.wrong,.exercise.wrong{border:2px solid var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 8px;align-items:center}.feedback{min-height:28px;font-weight:600}.help{font-size:14px;color:var(--muted)}
+.contexts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}.exercise{background:var(--card);border:1.5px solid var(--line);border-left:5px solid var(--accent);border-radius:4px 10px 10px 4px;padding:20px 22px;overflow-wrap:anywhere}
+.exercise select,.exercise input,textarea{display:block;width:100%;border:1.5px solid var(--muted);border-radius:8px;padding:10px;background:var(--card);color:var(--ink);margin-top:12px}.exercise textarea{min-height:64px}.explanation{font-size:15px;font-weight:600;margin-top:8px}
+.speaking{background:var(--hdr);color:var(--hdrt);border-radius:10px;border-bottom:5px solid var(--accent);padding:clamp(24px,5vw,48px);margin-top:22px;min-height:280px}.speaking h2{font-size:34px;margin:14px 0}.speaking p{font-size:20px;max-width:800px}.speaking small{opacity:.8}.timer{font:600 26px var(--hf);font-variant-numeric:tabular-nums}
+details{margin-top:20px;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:6px 22px}summary{cursor:pointer;font:600 20px var(--hf);padding:10px 0}
+.usage{list-style:none;padding:0;margin:10px 0 16px;display:grid;gap:10px;grid-template-columns:1fr 1fr}.usage li{padding:12px 16px;background:var(--soft);border-radius:10px}.usage strong{font:600 18px var(--hf)}.usage span{display:block}.usage .pt{font-size:15px;color:var(--muted)}
+.grp{display:grid;gap:6px}nav .main{display:flex;justify-content:space-between;align-items:center;font:700 18px var(--hf);background:var(--hdr);color:var(--hdrt);border-color:var(--hdr);border-bottom:4px solid var(--hdr)}nav .main.cur{border-bottom-color:var(--accent)}.main span{transition:transform .15s}.main[aria-expanded=false] span{transform:rotate(-90deg)}
+.sub{display:grid;gap:6px;padding-left:10px;border-left:3px solid var(--accent);margin:2px 0 6px 6px}.sub[hidden]{display:none}.sub button{text-align:left;padding:9px 14px;font-weight:600;font-size:15px}
+#map svg{width:100%;max-width:640px;height:auto;display:block;margin:12px auto}#map .ln{stroke:var(--muted);stroke-width:2;fill:none}#map .nd{cursor:pointer}#map .nd rect{fill:var(--soft);stroke:var(--good);stroke-width:2}#map .nd text{fill:var(--ink);font:600 17px var(--bf)}#map .nd.on rect{fill:var(--sel);stroke:var(--accent)}#map .nd:focus-visible{outline:3px solid var(--accent)}#map .ctr rect{fill:var(--good);stroke:var(--good)}#map .ctr text{fill:var(--on);font-weight:700;font-size:19px}.talkbox{background:var(--soft);border-radius:10px;padding:8px 22px 14px;margin:18px 0}.talkbox h3{margin-top:14px}.talkbox li{margin:6px 0}
+footer{grid-column:1/-1;padding-top:18px;border-top:1.5px solid var(--line);font-size:13px;color:var(--muted)}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr);padding:16px}header{padding:28px 24px}nav{position:static}.sub{display:flex;flex-wrap:wrap;border-left:0;margin-left:0;padding-left:0}.panel{grid-column:1}.grid,.contexts,.usage{grid-template-columns:minmax(0,1fr)}.speaking h2{font-size:28px}}
+@media print{nav,.actions,details{display:none}.panel[hidden]{display:block}.grid,.contexts{display:block}.card,.exercise{break-inside:avoid}}
+</style></head><body><main>
+<header><div class="eyebrow">Vocabulary workshop</div><h1>Working on a <em>Project</em></h1><p class="intro">Fourteen words, seven useful phrases and eight expressions for talking about projects at work, at school and in your community. Match the meanings, choose the right word in context, practise the phrases, then talk about your own projects.</p></header>
+<nav aria-label="Activity stages">
+<div class="grp"><button class="main cur" data-group="words" aria-expanded="true">Words <span aria-hidden="true">▾</span></button><div class="sub" id="sub-words"><button class="active" data-tab="types">01 · Project types</button><button data-tab="match">02 · Match</button><button data-tab="ctx">03 · In context</button><button data-tab="prac">04 · Practice</button><button data-tab="talk">05 · Discuss</button></div></div>
+<div class="grp"><button class="main" data-group="expr" aria-expanded="false">Expressions <span aria-hidden="true">▾</span></button><div class="sub" id="sub-expr" hidden><button data-tab="new">01 · Expressions to know</button><button data-tab="prac2">02 · Practice</button><button data-tab="talk2">03 · Discuss</button></div></div></nav>
+
+<section class="panel" id="types"><div class="sectionhead"><h2>Types of projects</h2><span class="badge">Warm-up</span></div><p>Look at the different types of projects. Click a type to see an example, then discuss the questions.</p>
+<div id="map"><svg viewBox="0 0 600 300" role="group" aria-label="Mind map: project, with five types: personal, community, school, work and research"><g class="ln"><path d="M300 150V68"/><path d="M300 150H220V100H185"/><path d="M300 150H380V100H415"/><path d="M300 150V215H240"/><path d="M300 150V215H360"/></g>
+<g class="nd" data-t="personal" role="button" tabindex="0" aria-label="personal"><rect x="230" y="22" width="140" height="46" rx="10"/><text x="300" y="51" text-anchor="middle">personal</text></g>
+<g class="nd" data-t="school" role="button" tabindex="0" aria-label="school"><rect x="50" y="77" width="135" height="46" rx="10"/><text x="117" y="106" text-anchor="middle">school</text></g>
+<g class="nd" data-t="community" role="button" tabindex="0" aria-label="community"><rect x="415" y="77" width="135" height="46" rx="10"/><text x="482" y="106" text-anchor="middle">community</text></g>
+<g class="nd" data-t="work" role="button" tabindex="0" aria-label="work"><rect x="110" y="192" width="130" height="46" rx="10"/><text x="175" y="221" text-anchor="middle">work</text></g>
+<g class="nd" data-t="research" role="button" tabindex="0" aria-label="research"><rect x="360" y="192" width="130" height="46" rx="10"/><text x="425" y="221" text-anchor="middle">research</text></g>
+<g class="nd ctr"><rect x="240" y="127" width="120" height="46" rx="10"/><text x="300" y="157" text-anchor="middle">project</text></g></svg></div>
+<p class="feedback" id="mapmsg" aria-live="polite">Click a project type to see an example.</p>
+<div class="talkbox"><h3>Discuss</h3><ol><li>Which of the projects have you done? What were they about?</li><li>Which project was the most interesting? Which was the most difficult? Why?</li></ol></div>
+<label for="mapnotes">Your notes</label><textarea id="mapnotes" placeholder="Write a few key words before you speak…"></textarea></section>
+<section class="panel" id="match" hidden><div class="sectionhead"><h2>Match each word to its meaning.</h2><span class="badge" id="mscore">— / 7 correct</span></div>
+<p>Choose a word, then choose its meaning. Choose a word you’ve already matched if you want to change your answer.</p><p class="help" id="sel" aria-live="polite">Select a word to begin.</p>
+<div class="grid"><div><h3>Words</h3><div class="stack" id="words"></div></div><div><h3>Meanings</h3><div class="stack" id="defs"></div></div></div>
+<div class="actions"><button class="primary" id="mcheck">Check matches</button><button id="mclear">Clear incorrect</button><button id="mreset">Shuffle &amp; restart</button></div><p class="feedback" id="mfb" role="status"></p>
+<details><summary>Example sentences</summary><ul class="usage" id="eg"></ul></details></section>
+
+<section class="panel" id="ctx" hidden><div class="sectionhead"><h2>In context</h2><span class="badge">Verbs and phrases</span></div>
+<h3>A · Choose the verb</h3><p class="help">Read each situation. Choose the verb that completes the sentence.</p><div id="hctx"></div>
+<h3>B · Complete the phrases</h3><p class="help">Some words go together naturally. Choose the correct word to complete each phrase.</p><div id="hphr"></div>
+<details open><summary>Your turn</summary><p>Write two true sentences about a project you know. Use at least two of the phrases above.</p><textarea aria-label="Your sentences" placeholder="Last month I had a busy schedule because…"></textarea></details></section>
+
+
+<section class="panel" id="prac" hidden><div class="sectionhead"><h2>Practice</h2><span class="badge">Three exercises</span></div>
+<h3>A · Choose the word</h3><p class="help">Complete each sentence with one of the words. Use each word once.</p><div id="hA"></div>
+<h3>B · Unscramble the word</h3><p class="help">Put the letters in the correct order.</p><div id="hC"></div>
+<h3>C · Find and correct the mistake</h3><p class="help">Each sentence has one mistake. Rewrite the whole sentence correctly.</p><div id="hD"></div></section>
+
+<section class="panel" id="talk" hidden><div class="sectionhead"><h2>Make it personal</h2><span class="badge" id="tcount">Card 1 / 8</span></div><p>Work with a partner. Speak for 60–90 seconds, using the phrase, then ask a follow-up question.</p>
+<div class="speaking"><div class="eyebrow">Your conversation prompt</div><h2 id="tex"></h2><p id="tpr"></p><small id="tsup"></small></div>
+<div class="actions"><button class="primary" id="tnext">Next prompt →</button><button id="tstart">Start 90-second timer</button><button id="treset">Reset timer</button><span class="timer" id="timer" role="timer" aria-label="Time remaining">1:30</span></div><p class="feedback" id="tmsg" role="status"></p>
+<label for="notes">Your notes or example sentence</label><textarea id="notes" placeholder="Write a few key words before you speak…"></textarea></section>
+<section class="panel" id="new" hidden><div class="sectionhead"><h2>Expressions to know</h2><span class="badge">Eight expressions</span></div><p>These expressions are useful whenever you talk about time, teamwork and progress. Read the meanings and examples, then match them.</p><ul class="usage" id="egx"></ul><h3>Match the meaning</h3><p class="help">Choose the expression that matches each meaning.</p><div id="hX"></div></section>
+<section class="panel" id="prac2" hidden><div class="sectionhead"><h2>Expression practice</h2><span class="badge">Six exercises</span></div>
+<h3>A · True or false?</h3><p class="help">Read each sentence. Choose true or false.</p><div id="hT2"></div>
+<h3>B · Choose the correct expression</h3><p class="help">Only one expression is correct. Choose it.</p><div id="hF2"></div>
+<h3>C · Choose the expression</h3><p class="help">Complete each sentence with the expression that fits best.</p><div id="hB2"></div>
+<h3>D · Complete the expression</h3><p class="help">Type the missing word.</p><div id="hC2"></div>
+<h3>E · Say it with an expression</h3><p class="help">Rewrite each sentence using the expression in brackets. The check looks only for the expression, so compare your sentence with the model answer.</p><div id="hD2"></div>
+<h3>F · Find and correct the mistake</h3><p class="help">Each sentence has a mistake in an expression. Rewrite the whole sentence correctly.</p><div id="hE2"></div></section>
+<section class="panel" id="talk2" hidden><div class="sectionhead"><h2>Make it personal</h2><span class="badge" id="tcount2">Card 1 / 8</span></div><p>Work with a partner. Speak for 60–90 seconds, using the expression, then ask a follow-up question.</p>
+<div class="speaking"><div class="eyebrow">Your conversation prompt</div><h2 id="tex2"></h2><p id="tpr2"></p><small id="tsup2"></small></div>
+<div class="actions"><button class="primary" id="tnext2">Next prompt →</button><button id="tstart2">Start 90-second timer</button><button id="treset2">Reset timer</button><span class="timer" id="timer2" role="timer" aria-label="Time remaining">1:30</span></div><p class="feedback" id="tmsg2" role="status"></p>
+<label for="notes2">Your notes or example sentence</label><textarea id="notes2" placeholder="Write a few key words before you speak…"></textarea></section>
+<footer>© Kateryna Tomko · Working on a Project · Words and phrases for talking about projects</footer>
+</main><script>
+'use strict';
+const $=id=>document.getElementById(id),sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+const M=[["stage","one part of a project","The project is at its final stage."],["update","recent information about something","Can you give me an update on the project?"],["goal","something you want to do or make happen","Our goal is to help people save money."],["task","a piece of work you need to do","Booking the equipment is the next task."],["deadline","the latest time to finish something","The deadline is in three weeks."],["report","a written document with information about a situation","I need to write a report for the manager."],["schedule","a plan that shows when tasks and activities should happen","I have a very busy schedule this week."]];
+let ord,defs,sel=null,pairs={},chk=false;
+const good=()=>Object.keys(pairs).filter(k=>+k===pairs[k]).length;
+function mr(){const L=$('words'),R=$('defs');L.innerHTML='';R.innerHTML='';
+ord.forEach((id,i)=>{const has=pairs[id]!==undefined,b=el('button','card'+(sel===id?' selected':'')+(has?' matched':'')+(chk&&has?(pairs[id]===id?' correct':' wrong'):''));b.innerHTML='<span class="num">'+(i+1)+'</span><span>'+M[id][0]+(has?'<small>Matched to '+String.fromCharCode(65+defs.indexOf(pairs[id]))+'</small>':'')+'</span>';b.onclick=()=>{sel=id;$('sel').textContent='Now choose the meaning of “'+M[id][0]+'”.';mr()};L.append(b)});
+defs.forEach((id,i)=>{const own=Object.keys(pairs).find(k=>pairs[k]===id),b=el('button','card'+(own!==undefined?' matched':''));b.innerHTML='<span class="num">'+String.fromCharCode(65+i)+'</span><span>'+M[id][1]+'</span>';b.onclick=()=>{if(sel===null){$('sel').textContent='Choose a word first.';return}if(own!==undefined)delete pairs[own];pairs[sel]=id;sel=null;chk=false;$('sel').textContent='Saved. Choose the next word.';$('mfb').textContent='';mr()};R.append(b)});
+$('mscore').textContent=(chk?good():'—')+' / 7 correct'}
+function mreset(){ord=sh(M.map((_,i)=>i));defs=sh(ord);pairs={};sel=null;chk=false;$('sel').textContent='Select a word to begin.';$('mfb').textContent='';mr()}
+$('mcheck').onclick=()=>{chk=true;const n=good();mr();$('mfb').textContent=n===7?'All seven matched correctly. Move on to In context.':n+' correct, '+(7-Object.keys(pairs).length)+' unmatched. Revisit the marked answers.'};
+$('mclear').onclick=()=>{Object.keys(pairs).forEach(k=>{if(+k!==pairs[k])delete pairs[k]});chk=false;sel=null;$('mfb').textContent='Incorrect matches cleared. Correct matches kept.';mr()};$('mreset').onclick=mreset;
+$('eg').innerHTML=M.map(m=>'<li><strong>'+m[0]+'</strong><span class="pt">'+m[1]+'</span><span>'+m[2]+'</span></li>').join('');
+
+const norm=s=>s.toLowerCase().replace(/[.!?,]/g,'').replace(/\s+/g,' ').trim();
+function ex(host,items,type){const list=el('div','contexts'),cards=[],act=el('div','actions'),fb=el('p','feedback');fb.setAttribute('role','status');
+items.forEach((it,i)=>{const d=el('div','exercise'),f=el('div','explanation');d.append(el('p','',(i+1)+'. '+it.q));let inp;
+if(type==='sel'){inp=el('select');inp.innerHTML='<option value="">Choose…</option>'+it.o.map(o=>'<option>'+o+'</option>').join('')}
+else if(type==='area'){inp=el('textarea');inp.placeholder='Write the sentence…'}
+else{inp=el('input');inp.type='text';inp.placeholder='Type your answer…';inp.autocomplete='off'}
+inp.setAttribute('aria-label','Answer '+(i+1));inp.oninput=inp.onchange=()=>{d.classList.remove('correct','wrong');f.textContent='';fb.textContent=''};
+d.append(inp,f);list.append(d);cards.push([d,inp,f,it])});
+const bc=el('button','primary','Check answers'),br=el('button','','Show answers'),bx=el('button','','Clear');
+bc.onclick=()=>{let n=0;cards.forEach(([d,inp,f,it])=>{const v=inp.value.trim(),ok=v!==''&&(it.rx?it.rx.test(v):[].concat(it.a).includes(norm(v)));n+=ok;d.classList.toggle('correct',ok);d.classList.toggle('wrong',!ok&&v!=='');f.textContent=v===''?'Add an answer to check.':ok?'Correct.':'Not quite. Try again.'});fb.textContent=n+' / '+items.length+' correct.'+(n===items.length?' Well done.':' Review the marked answers.')};
+br.onclick=()=>{cards.forEach(([d,inp,f,it])=>{d.classList.remove('correct','wrong');f.textContent='Answer: '+it.m});fb.textContent='All answers shown.'};
+bx.onclick=()=>{cards.forEach(([d,inp,f])=>{inp.value='';d.classList.remove('correct','wrong');f.textContent=''});fb.textContent=''};
+act.append(bc,br,bx);host.append(list,act,fb)}
+const V=["deal with","fix","improve","organize","prepare","review","test"],N=["deadline","goal","report","schedule","stage","task","update"];
+ex($('hctx'),[
+{q:"The ticket website is broken. Sam needs to ______ it so that it works again.",o:V,a:"fix",m:"fix"},
+{q:"Last year the service was slow. This year the team wants to ______ it and make it better.",o:V,a:"improve",m:"improve"},
+{q:"Two chefs can’t come to the festival. The team has to ______ this problem.",o:V,a:"deal with",m:"deal with"},
+{q:"Before printing the programme, Anna will ______ it carefully to check the information.",o:V,a:"review",m:"review"},
+{q:"Sam is going to ______ a short presentation so that it is ready for the meeting.",o:V,a:"prepare",m:"prepare"},
+{q:"Tomorrow we will ______ the new ticket system to check if it works well.",o:V,a:"test",m:"test"},
+{q:"Lena wants to plan a team lunch and get everything ready. She is going to ______ it.",o:V,a:"organize",m:"organize"}],'sel');
+ex($('hphr'),[
+{q:"We ______ a very busy schedule this week.",o:["have","do"],a:"have",m:"have a busy schedule"},
+{q:"She worked hard to ______ her goal.",o:["achieve","get"],a:"achieve",m:"achieve a goal"},
+{q:"Can you ______ me an update on your progress?",o:["give","take"],a:"give",m:"give someone an update"},
+{q:"We must ______ the deadline on Friday.",o:["meet","bring"],a:"meet",m:"meet a deadline"},
+{q:"I need to ______ this task before lunch.",o:["do","make"],a:"do",m:"do a task"},
+{q:"Please ______ the report to the manager today.",o:["send","say"],a:"send",m:"send a report"},
+{q:"What do we do ______ each stage of the project?",o:["at","of"],a:"at",m:"at each stage of the project"}],'sel');
+ex($('hA'),[
+{q:"The festival is in June, so the ______ for the posters is next week.",o:N,a:"deadline",m:"deadline"},
+{q:"Can you give me a quick ______ on the new menu?",o:N,a:"update",m:"update"},
+{q:"The café’s project is at its final ______.",o:N,a:"stage",m:"stage"},
+{q:"Our ______ is to get two hundred people to the festival.",o:N,a:"goal",m:"goal"},
+{q:"I have a very busy ______ this week, so I can’t meet you.",o:N,a:"schedule",m:"schedule"},
+{q:"She wrote a short ______ about the project for the owner.",o:N,a:"report",m:"report"},
+{q:"Booking the equipment is the next ______.",o:N,a:"task",m:"task"}],'sel');
+ex($('hC'),[
+{q:"The ______ is on Friday, so we need to work quickly. (daeldine)",a:"deadline",m:"deadline"},
+{q:"I have a busy ______ at work this week. (dehcluse)",a:"schedule",m:"schedule"},
+{q:"Please give your manager an ______ every day. (padtue)",a:"update",m:"update"},
+{q:"She sent a long ______ to the owner. (poterr)",a:"report",m:"report"},
+{q:"The project is at an early ______. (tagse)",a:"stage",m:"stage"},
+{q:"My ______ is to learn a new skill this year. (olag)",a:"goal",m:"goal"}],'text');
+ex($('hD'),[
+{q:"We need to bring the deadline on Friday.",rx:/meet the deadline/i,m:"We need to meet the deadline on Friday."},
+{q:"Can you take me an update on the project?",rx:/give me an update/i,m:"Can you give me an update on the project?"},
+{q:"Please say the report to the manager.",rx:/send the report/i,m:"Please send the report to the manager."},
+{q:"What do we do of each stage of the project?",rx:/at each stage/i,m:"What do we do at each stage of the project?"},
+{q:"I have to make this task before lunch.",rx:/do this task/i,m:"I have to do this task before lunch."}],'area');
+
+const T=[["meet a deadline","What happens if you don’t meet a deadline at work or school? How do you feel?","Try: “If I don’t meet a deadline, … I feel …”"],["have a busy schedule","Do you usually have a busy schedule? What does a typical week look like?","Try: “This week I have a busy schedule because …”"],["achieve a goal","Tell your partner about a goal you achieved. How did you feel?","Try: “I achieved my goal when … It felt …”"],["do a task","Do you prefer to do an easy or a difficult task first? Why?","Try: “I prefer to do … first because …”"],["give someone an update","When did you last give someone an update? What was it about?","Try: “I gave … an update on …”"],["send a report","Have you ever written or sent a report about a project? What was it about?","Try: “I sent a report about … to …”"],["at each stage of a project","Think of a project you know. What happens at each stage?","Try: “At the first stage we … Then …”"],["deal with a problem","What difficult situation do you sometimes need to deal with? What do you do?","Try: “I sometimes need to deal with … First, I …”"]];
+let tp=sh(T),ti=0,secs=90,tick=null;
+const paint=()=>$('timer').textContent=Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0');
+function trs(){clearInterval(tick);tick=null;secs=90;paint();$('tstart').textContent='Start 90-second timer';$('tmsg').textContent=''}
+function show(){const d=tp[ti];$('tex').textContent=d[0];$('tpr').textContent=d[1];$('tsup').textContent=d[2];$('tcount').textContent='Card '+(ti+1)+' / 8';$('notes').value='';trs()}
+$('tnext').onclick=()=>{ti=(ti+1)%8;if(!ti)tp=sh(T);show()};$('treset').onclick=trs;
+$('tstart').onclick=()=>{if(tick){clearInterval(tick);tick=null;$('tstart').textContent='Resume timer';return}if(secs===0)secs=90;$('tmsg').textContent='';$('tstart').textContent='Pause timer';tick=setInterval(()=>{secs--;paint();if(secs===0){clearInterval(tick);tick=null;$('tmsg').textContent='Time’s up. Switch speakers or ask a follow-up question.';$('tstart').textContent='Start again'}},1000)};
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.hidden=x.id!==b.dataset.tab);if(b.dataset.tab!=='talk2')stops.forEach(f=>f());if(b.dataset.tab!=='talk'&&tick){clearInterval(tick);tick=null;$('tstart').textContent='Resume timer'}});
+mreset();show();
+const stops=[];
+const PT={personal:"A personal project: learning to play the guitar, or planning a trip.",community:"A community project: cleaning a local park, or organizing a music festival.",school:"A school project: a class presentation, or a science experiment.",work:"A work project: launching a new app, or improving a café’s menu.",research:"A research project: finding information about a topic and writing a report."};
+document.querySelectorAll('#map .nd[data-t]').forEach(g=>{const f=()=>{document.querySelectorAll('#map .nd').forEach(x=>x.classList.toggle('on',x===g));$('mapmsg').textContent=PT[g.dataset.t]};g.onclick=f;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
+document.querySelectorAll('.main').forEach(m=>m.onclick=()=>{const sub=$('sub-'+m.dataset.group),open=sub.hidden;document.querySelectorAll('.sub').forEach(s=>s.hidden=true);document.querySelectorAll('.main').forEach(x=>x.setAttribute('aria-expanded','false'));if(open){sub.hidden=false;m.setAttribute('aria-expanded','true');if(!sub.querySelector('.active'))sub.querySelector('[data-tab]').click()}});
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{const g=b.closest('.grp').querySelector('.main');document.querySelectorAll('.main').forEach(x=>x.classList.toggle('cur',x===g))}));
+const X=[["finish on time","to complete something before or at the planned time","The team may not finish the project on time."],["make sure","to check that something is done or is true","Make sure everything is ready before the event."],["make progress","to move forward and get closer to finishing something","We’re making good progress with the posters."],["be behind schedule","to be later than planned","The app is two weeks behind schedule."],["be in charge of","to be the person who controls or looks after something","Anna is in charge of the food companies."],["keep track of","to watch something carefully so that you always know what is happening","I use a list to keep track of my tasks."],["run out of time","to have no more time left","We ran out of time before we could test the app."],["work under pressure","to do your job when you have a lot to do or very little time","Chefs often work under pressure."]];
+const XO=X.map(x=>x[0]).sort();
+$('egx').innerHTML=X.map(x=>'<li><strong>'+x[0]+'</strong><span class="pt">'+x[1]+'</span><span>'+x[2]+'</span></li>').join('');
+ex($('hX'),[[7,"A"],[1,"A"],[3,"A"],[2,"A"],[4,"A"],[5,"A"],[6,"A"],[0,"A"]].map(([k])=>({q:X[k][1].charAt(0).toUpperCase()+X[k][1].slice(1)+'.',o:XO,a:X[k][0],m:X[k][0]})),'sel');
+ex($('hT2'),[["If you run out of time, you have a lot of time left.","False"],["If a project is behind schedule, it is later than planned.","True"],["If you finish on time, you finish late.","False"],["The person in charge of a project looks after it.","True"],["If you make progress, you move forward.","True"],["If you keep track of your tasks, you don’t know what you have to do.","False"]].map(([q,t])=>({q,o:["True","False"],a:t.toLowerCase(),m:t})),'sel');
+ex($('hF2'),[["The project is ______ because we started late.","behind schedule","behind of schedule"],["Maria is ______ the new website.","in charge for","in charge of"],["I use a calendar to ______ my meetings.","keep track of","keep track in"],["Please ______ that the door is closed.","do sure","make sure"],["We are ______ every day, so we will finish soon.","making progress","doing progress"],["Hurry up! We are going to ______.","run out time","run out of time"],["Nurses often ______ in busy hospitals.","work under pressure","work on pressure"],["We worked hard to ______.","finish at time","finish on time"]].map(([q,x,y])=>({q,o:[x,y],a:["behind schedule","in charge of","keep track of","make sure","making progress","run out of time","work under pressure","finish on time"].find(c=>c===x||c===y),m:["behind schedule","in charge of","keep track of","make sure","making progress","run out of time","work under pressure","finish on time"].find(c=>c===x||c===y)})),'sel');
+ex($('hB2'),[
+{q:"The team is working at weekends because they don’t want to ______.",o:XO,a:"be behind schedule",m:"be behind schedule"},
+{q:"Please ______ that the website works before you send the email.",o:XO,a:"make sure",m:"make sure"},
+{q:"Sam will ______ the whole festival, so ask him if you have a question.",o:XO,a:"be in charge of",m:"be in charge of"},
+{q:"It’s important to ______ every week, even if it’s only a little.",o:XO,a:"make progress",m:"make progress"},
+{q:"I use a spreadsheet to ______ all my tasks.",o:XO,a:"keep track of",m:"keep track of"},
+{q:"If we start now, we can ______ and avoid stress.",o:XO,a:"finish on time",m:"finish on time"},
+{q:"Don’t spend too long on the first stage, or you will ______.",o:XO,a:"run out of time",m:"run out of time"},
+{q:"Emergency doctors have to ______ every day.",o:XO,a:"work under pressure",m:"work under pressure"}],'sel');
+ex($('hC2'),[
+{q:"We need to make ______ that everyone knows the deadline.",a:"sure",m:"sure"},
+{q:"The team is two days behind ______.",a:"schedule",m:"schedule"},
+{q:"Who is in ______ of the project?",a:"charge",m:"charge"},
+{q:"I can’t keep ______ of all my tasks without a list.",a:"track",m:"track"},
+{q:"We’re running out of ______, so let’s hurry.",a:"time",m:"time"},
+{q:"She works well under ______.",a:"pressure",m:"pressure"},
+{q:"We’ve made a lot of ______ this week.",a:"progress",m:"progress"},
+{q:"Will we finish the project on ______?",a:"time",m:"time"}],'text');
+ex($('hD2'),[
+{q:"The project is later than planned. [be behind schedule]",rx:/behind schedule/i,m:"The project is behind schedule."},
+{q:"Anna looks after the food companies. [be in charge of]",rx:/in charge of/i,m:"Anna is in charge of the food companies."},
+{q:"We have no more time left. [run out of time]",rx:/(run|ran|running|runs) out of time/i,m:"We have run out of time."},
+{q:"Please check that everything is ready. [make sure]",rx:/make sure/i,m:"Please make sure that everything is ready."},
+{q:"The team is moving forward with the posters. [make progress]",rx:/(make|makes|made|making).{0,15}progress/i,m:"The team is making progress with the posters."}],'area');
+ex($('hE2'),[
+{q:"I use an app to keep track about my tasks.",rx:/keep track of/i,m:"I use an app to keep track of my tasks."},
+{q:"We are behind of schedule again.",rx:/behind schedule/i,m:"We are behind schedule again."},
+{q:"She is in charge for the whole event.",rx:/in charge of/i,m:"She is in charge of the whole event."},
+{q:"We ran out from time before the end.",rx:/ran out of time/i,m:"We ran out of time before the end."},
+{q:"We finished the project in time, exactly on the deadline day.",rx:/on time/i,m:"We finished the project on time, exactly on the deadline day."}],'area');
+function talk(s,T){let p=sh(T),i=0,secs=90,tk=null;const g=id=>$(id+s),paint=()=>g('timer').textContent=Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0');
+const rs=()=>{clearInterval(tk);tk=null;secs=90;paint();g('tstart').textContent='Start 90-second timer';g('tmsg').textContent=''};
+const show=()=>{const d=p[i];g('tex').textContent=d[0];g('tpr').textContent=d[1];g('tsup').textContent=d[2];g('tcount').textContent='Card '+(i+1)+' / '+T.length;g('notes').value='';rs()};
+g('tnext').onclick=()=>{i=(i+1)%T.length;if(!i)p=sh(T);show()};g('treset').onclick=rs;
+g('tstart').onclick=()=>{if(tk){clearInterval(tk);tk=null;g('tstart').textContent='Resume timer';return}if(secs===0)secs=90;g('tmsg').textContent='';g('tstart').textContent='Pause timer';tk=setInterval(()=>{secs--;paint();if(secs===0){clearInterval(tk);tk=null;g('tmsg').textContent='Time’s up. Switch speakers or ask a follow-up question.';g('tstart').textContent='Start again'}},1000)};
+stops.push(()=>{if(tk){clearInterval(tk);tk=null;g('tstart').textContent='Resume timer'}});show()}
+talk('2',[["be in charge of","Have you ever been in charge of something at work, at school or at home? What did you have to do?","Try: “I was in charge of … I had to …”"],["run out of time","Tell your partner about a time you ran out of time. What happened?","Try: “I ran out of time when … so …”"],["make sure","What do you make sure of before an important meeting or trip?","Try: “Before …, I always make sure …”"],["keep track of","How do you keep track of your tasks, appointments or money?","Try: “To keep track of …, I use …”"],["work under pressure","Do you work well under pressure? Give an example.","Try: “I (don’t) work well under pressure. For example, …”"],["finish on time","What helps you finish tasks on time? What stops you?","Try: “I usually finish on time when … but …”"],["be behind schedule","Why do projects often fall behind schedule? What can a team do about it?","Try: “Projects are often behind schedule because …”"],["make progress","What are you making progress with at the moment? How do you know?","Try: “I’m making progress with … because …”"]]);
+</script></body></html>
